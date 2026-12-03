@@ -18,7 +18,11 @@ function PlayIcon() {
   )
 }
 
-export function VideoCard({ video, index = 0 }) {
+// variant="reel": versión para la fila de reels. En celular y tablet muestra el
+// año en una etiqueta dorada arriba a la derecha (en desktop el año va afuera,
+// en contorno) y usa un botón de play más chico.
+export function VideoCard({ video, index = 0, variant }) {
+  const isReel = variant === 'reel'
   const [playing, setPlaying] = useState(false)
   useEffect(() => setPlaying(false), [video.instagramId])
 
@@ -41,7 +45,7 @@ export function VideoCard({ video, index = 0 }) {
       overflow="hidden"
       bg="#0c0b0a"
       cursor={playing ? 'default' : 'pointer'}
-      boxShadow="0 30px 60px rgba(26,22,18,0.22)"
+      boxShadow={isReel ? { base: '0 10px 20px rgba(26,22,18,0.16)', lg: '0 30px 60px rgba(26,22,18,0.22)' } : '0 30px 60px rgba(26,22,18,0.22)'}
       sx={{
         isolation: 'isolate',
         [HOVER]: {
@@ -72,13 +76,23 @@ export function VideoCard({ video, index = 0 }) {
         <>
           
           <Flex position="absolute" top={3} right={3} zIndex={3} boxSize="28px" borderRadius="7px"
+                display={isReel ? { base: 'none', lg: 'flex' } : 'flex'}
                 align="center" justify="center" bg="rgba(26,22,18,0.55)" border="1px solid"
                 borderColor="rgba(252,247,240,0.3)" color="#FCF7F0">
             <Box as={FaInstagram} boxSize="14px" />
           </Flex>
+          {isReel && video.year && (
+            <Text position="absolute" top={3} right={3} zIndex={3} display={{ base: 'block', lg: 'none' }}
+                  px="8px" py="5px" borderRadius="5px" bg="brand.dorado" color="brand.amber"
+                  fontFamily="heading" fontWeight={700} fontSize="11px" lineHeight={1} letterSpacing="0.04em">
+              {video.year}
+            </Text>
+          )}
 
           <Flex className="vc-play" position="absolute" left="50%" top="50%" zIndex={3}
-                boxSize={{ base: '64px', lg: '76px' }} ml={{ base: '-32px', lg: '-38px' }} mt={{ base: '-32px', lg: '-38px' }}
+                boxSize={isReel ? { base: '46px', lg: '60px' } : { base: '64px', lg: '76px' }}
+                ml={isReel ? { base: '-23px', lg: '-30px' } : { base: '-32px', lg: '-38px' }}
+                mt={isReel ? { base: '-23px', lg: '-30px' } : { base: '-32px', lg: '-38px' }}
                 borderRadius="full" align="center" justify="center" bg="brand.dorado" color="brand.amber"
                 boxShadow="0 10px 30px rgba(26,22,18,0.35)" transition={`transform .4s ${EASE}`}>
             <PlayIcon />
@@ -87,7 +101,7 @@ export function VideoCard({ video, index = 0 }) {
           <Flex position="absolute" left="14px" right="14px" bottom="14px" zIndex={3}
                 justify="space-between" align="flex-end" gap={2.5} color="#FCF7F0">
             <Box minW={0}>
-              <Text fontFamily="heading" fontWeight={700} fontSize="18px" lineHeight={1.05}
+              <Text fontFamily="heading" fontWeight={700} fontSize={isReel ? { base: '14px', lg: '18px' } : '18px'} lineHeight={1.05}
                     textTransform="uppercase" noOfLines={1}>
                 {video.title}
               </Text>
