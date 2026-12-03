@@ -61,7 +61,7 @@ function FeaturedTile({ stat }) {
       <Text
         fontFamily="heading"
         fontWeight={700}
-        fontSize={{ base: '120px', md: '140px', lg: '150px' }}
+        fontSize={{ base: '210px', md: '140px', lg: '150px' }}
         lineHeight={0.9}
         letterSpacing="-0.03em"
         color="brand.dorado"
@@ -116,7 +116,7 @@ function StatTile({ stat }) {
       <Text
         fontFamily="heading"
         fontWeight={700}
-        fontSize={{ base: '44px', md: '56px', lg: '64px' }}
+        fontSize={{ base: '64px', md: '56px', lg: '64px' }}
         lineHeight={0.9}
         letterSpacing="-0.03em"
         color="brand.bone"

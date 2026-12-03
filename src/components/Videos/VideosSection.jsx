@@ -10,12 +10,6 @@ import { VideoCard } from './VideoCard'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// ─── Videos · "Programa con ficha" ───────────────────────────────────
-// Arriba: el compacto de YouTube (portada → embed nocookie al tocar) con su
-// ficha al costado. Abajo: los reels de Instagram. En desktop cada reel lleva
-// el año en contorno vertical; en celular y tablet los reels pasan a un
-// slider y el año va en una etiqueta dentro de la card (no ocupa ancho).
-
 const EASE = 'cubic-bezier(0.23,1,0.32,1)'
 const HOVER = '@media (hover: hover) and (pointer: fine)'
 const FOCUS = { outline: '2px solid', outlineColor: 'brand.orange', outlineOffset: '4px' }
@@ -121,9 +115,9 @@ function HighlightPlayer({ hl, playing, onPlay }) {
           <Box position="absolute" left={{ base: 4, md: 6 }} bottom={{ base: 3, md: 5 }} right={4} color="#FCF7F0">
             <Text fontFamily="heading" fontWeight={700} textTransform="uppercase" lineHeight={1}
                   fontSize={{ base: '18px', md: '26px' }}>
-              {hl.title}
+              IVAN COLMAN
             </Text>
-            <Text mt={1.5} fontSize={{ base: '11px', md: '12px' }} opacity={0.8}>Video principal en YouTube</Text>
+            <Text mt={1.5} fontSize={{ base: '11px', md: '12px' }} opacity={0.8}>Highlights</Text>
           </Box>
         </Box>
       )}
@@ -137,7 +131,7 @@ function Ficha({ hl, onPlay }) {
       <Flex align="center" gap={2} color="brand.orange">
         <Box as={FaYoutube} boxSize="14px" />
         <Text fontFamily="heading" fontWeight={700} fontSize="12px" letterSpacing="0.12em">
-          Video principal · {hl.source}
+          Video · {hl.source}
         </Text>
       </Flex>
       <Text as="h3" mt={3} fontFamily="heading" fontWeight={700} textTransform="uppercase" color="brand.amber"
@@ -147,7 +141,7 @@ function Ficha({ hl, onPlay }) {
       <Text mt={4} color="brand.brownLight" opacity={0.8} fontSize={{ base: '15px', lg: '16px' }} lineHeight={1.6} maxW="46ch">
         {hl.text}
       </Text>
-      {hl.tags?.length > 0 && (
+      {/* {hl.tags?.length > 0 && (
         <Flex as="ul" listStyleType="none" m={0} mt={5} wrap="wrap" gap={2}>
           {hl.tags.map((t) => (
             <Text as="li" key={t} px="12px" py="6px" borderRadius="full" border="1px solid" borderColor="brand.amberLight"
@@ -156,7 +150,7 @@ function Ficha({ hl, onPlay }) {
             </Text>
           ))}
         </Flex>
-      )}
+      )} */}
       <Flex mt={7} gap={3} wrap="wrap">
         <Flex
           as="button"
@@ -289,7 +283,7 @@ export default function VideosSection() {
                   borderBottom="1px solid" borderColor="brand.amberLight">
               <Text as="h3" fontFamily="heading" fontWeight={700} fontSize={{ base: '14px', md: '15px' }}
                     letterSpacing="0.2em" textTransform="uppercase" color="brand.amber">
-                Reels de Instagram
+                Instagram
               </Text>
               {ig && (
                 <Flex as="a" href={ig.url} target="_blank" rel="noopener noreferrer" align="center" gap={2}

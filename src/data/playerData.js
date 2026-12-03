@@ -176,14 +176,12 @@ export const playerData = {
 
   ],
 
-  // Videos — diseño "Programa con ficha": el compacto de YouTube con su ficha
-  // al costado y los reels de Instagram debajo.
-  //  highlight → video principal (si no hay youtubeId, no se muestra)
+  
   highlight: {
     youtubeId: 'EiXfOCfG2sk',
     title:     'Compacto 2026',
     source:    'LED Sports',
-    text:      'Lo mejor de su temporada 2026 con Cusco F.C.: asistencias, goles y juego en la Liga 1 y la Copa Libertadores.',
+    text:      'Lo mejor de la temporada 2026 con Cusco F.C.: asistencias, goles y juego..',
     tags:      ['Temporada 2026', 'Cusco F.C.', 'Liga 1'],
     cover:     image33,
     coverPos:  'center 40%',
